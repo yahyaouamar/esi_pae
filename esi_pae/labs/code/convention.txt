@@ -1,0 +1,5 @@
+/*
+ * Les extraits de code avec un nom en haut à  droite sont disponibles sur le site.
+ * Si vous téléchargez de poÉSI le zip comprenant le syllabus et les codes,
+ * les liens seront fonctionnels. 
+ */

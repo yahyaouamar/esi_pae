@@ -1,0 +1,25 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CodeLens (Launch) - LogHello",
+            "request": "launch",
+            "mainClass": "mcd.lombok.LogHello",
+            "projectName": "Hello"
+        },
+        {
+            "type": "java",
+            "name": "CodeLens (Launch) - Log",
+            "request": "launch",
+            "mainClass": "mcd.lombok.Log",
+            "projectName": "Hello"
+        },
+        {
+            "type": "java",
+            "name": "CodeLens (Launch) - App",
+            "request": "launch",
+            "mainClass": "mcd.lombok.App",
+            "projectName": "Hello"
+        }
+    ]
+}

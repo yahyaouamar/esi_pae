@@ -1,0 +1,21 @@
+<!-- on utilise th:if pour afficher le tableau uniquement si la liste n'est pas vide -->
+<table th:if="${not #lists.isEmpty(courses)}">
+    <thead>
+        <tr>
+            <th th:text="#{courses.table.header.sigle}">Sigle</th>
+            <th th:text="#{courses.table.header.titre}">Titre</th>
+            <th th:text="#{courses.table.header.ects}">ECTS</th>
+        </tr>
+    </thead>    
+    <tbody>
+        <!-- on utilise th:each pour itérer sur la liste de cours -->
+        <tr th:each="course : ${courses}">
+            <td><a th:href="@{'/courses/' + ${course.id}}"><span th:text="${course.id}"></span></a></td>
+            <td><a th:href="@{'/courses/' + ${course.id}}"><span th:text="${course.label}"></span></a></td>
+            <td th:text="${course.ects}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- on affiche un message spécial si la liste est vide -->
+<p th:unless="${not #lists.isEmpty(courses)}" th:text="#{courses.table.noCourses}">Aucun cours</p>

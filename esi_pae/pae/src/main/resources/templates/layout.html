@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css" />
+    <title>layout</title>
+    <script th:inline="javascript">
+        function changeLanguage(lang) {
+            window.location.href = '/change-lang?lang=' + lang;
+        }
+        function openLoginPage() {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <header>
+        <select id="languageDropdown" onchange="changeLanguage(this.value)">
+            <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+            <option value="fr" th:selected="${#locale.language == 'fr'}">Français</option>
+        </select>
+
+
+
+        <p id="username" sec:authentication="name"></p>
+
+
+
+        <form method="POST" th:action="@{/logout}" sec:authorize="isAuthenticated()">
+            <button type="submit">[]=></button>
+        </form>
+
+        <a href="/login" class="nav-link" th:unless="${#authorization.expression('isAuthenticated()')}">
+            <button type="button" onclick="openLoginPage()">=>[]</button>
+        </a>
+
+        <h1>
+            <span th:text="#{layout.title}"></span>
+            <img th:src="@{/image/logo.jpg}" alt="Logo" style="float: right; margin-left: 10px;">
+        </h1>
+        <h2>HE2B-ESI / WEBG5 / YAHYA OUAMAR / 2023-2024</h2>
+    </header>
+
+    <nav class="navbar">
+        <a href="/" class="nav-link" id="home-link">
+            <img src="/image/blue_home.png" alt="Home" class="navbar-icon home-icon" />
+            <img src="/image/white_home.png" alt="Home" class="navbar-icon-hover home-icon-hover" />
+        </a>
+        <a href="/courses" class="nav-link" th:text="#{common.courses}">Cours</a>
+        <a href="/students" class="nav-link" th:text="#{common.students}">Étudiants</a>
+    </nav>
+
+    <main layout:fragment="content"></main>
+
+</body>
+
+</html>

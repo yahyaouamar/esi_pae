@@ -1,0 +1,208 @@
+html {
+    font-family: sans-serif;  
+}
+
+body > header {
+    background-color: #1f4a80;
+    height: 60px;
+    padding-top: 1rem;
+    padding-bottom: 3rem;
+    margin-bottom: 1em;
+    padding-bottom: 7em;
+}
+
+body > header select {
+    border: none;
+    margin-right: 20px;
+    margin-left: 10px;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+}
+
+body > header img {
+    float: left;
+    margin: 0px 20px;
+    height: 60px;
+}
+
+body > header h1,
+body > header h2 {
+    color: white;
+    text-align: center;
+}
+
+body > header h2 {
+    font-size: 1rem;
+}
+
+h3 {
+    color: #1f4a80;
+    font-size: 1.5rem;
+}
+
+body > header #home {
+    position: absolute;
+    margin-left: 20px;
+    border: none;
+    color: yellow;
+    background-color: #236ab9;
+}
+
+main h1 {
+    font-size: 1.4rem;
+    display: inline-block;
+    background-color: #236ab9;
+    color: white;
+    margin: 10px 0px;
+    text-align: center;
+    padding: .1em 1em;
+    border: 2px solid #2E4A62;
+    border-radius: 40px 10px;
+}
+
+.navbar {
+    background-color: #eaf2fb;
+    text-align: left;
+    padding: 10px 0;
+    position: relative;
+    top: -15px;
+    border-bottom: 1px solid #ccc;
+}
+
+.navbar-icon {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+}
+
+.navbar-icon-hover {
+    width: 25px;
+    height: 25px;
+    vertical-align: middle;
+}
+
+.navbar-icon-hover {
+    display: none;
+}
+
+#home-link:hover .home-icon {
+    display: none;
+}
+
+#home-link:hover .home-icon-hover {
+    display: inline-block;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #236ab9;
+    margin: 0 20px;
+    font-weight: bold;
+    transition: color 0.3s;
+    display: inline-block;
+}
+
+.nav-link:hover {
+    color: white;
+}
+
+main h2 {
+    font-size: 1.2rem;
+    display: inline-block;
+    background-color: #236ab9;
+    color: white;
+    margin: 10px 0px;
+    text-align: center;
+    padding: .1em 1em;
+    border: 2px solid #2E4A62;
+    border-radius: 40px 10px;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:link, a:visited {
+    color: #236ab9;
+}
+
+a:hover, a:active {
+    background-color: #236ab9;
+    color: #eaf2fb;
+}
+
+table {
+    width: 100%;
+    border: 1px;
+    border-style: groove;
+    border-color: black;
+    text-align: center;
+}
+
+table tr:nth-child(even) {
+    background-color: #eaf2fb;
+}
+
+table th {
+    background-color: #1f4a80;
+    color: white;
+    padding: 2px 10px;
+}
+
+table td {
+    padding: 2px 10px;
+}
+
+body > footer {
+    background-color: transparent;
+    margin: 1rem 0;
+    padding: .2rem 0;
+    text-align: right;
+    clear: both;
+    position: relative;
+}
+
+.horizontal-line {
+    width: 25%;
+    height: 1px;
+    background-color: black;
+    margin: 0 0 .2rem 0; /* Ajoute un espace sous la ligne pour séparer la ligne du texte */
+    position: absolute;
+    top: 0;
+    left: 75%;
+}
+
+
+.vertical-line { 
+    width: 1px; 
+    background-color: #1f4a80; 
+    margin: 0 auto;
+}
+
+.right {
+    margin-top: 3rem;
+    margin-right: auto; /* Add margin to push the form away from the vertical line */
+}
+
+#add {
+    background-color: #eaf2fb;
+    border: 2px solid #1f4a80;
+    border-radius: 15px;
+    color: #1f4a80;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+#username {
+    display: inline;
+    color: white;
+    font-size: 1em;
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{students.details.header}">Détails de l'étudiant</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left {
+            width: fit-content;
+        }
+
+        .right {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <main layout:fragment="content">
+        <div class="container">
+            <div class="left">
+                <h3 th:text="${student.matricule + ' - ' + student.nom}"></h3>
+                <div th:replace="fragments/courses_fragment"></div>
+                <br>
+                <form method="post" action="/associateStudentWithCourse">
+                    <input type="hidden" name="studentMatricule" th:value="${student.matricule}" />
+                    <label for="courseId" th:text="#{students.details.associate.label}">Matricule du cours:</label>
+                    <input type="text" id="courseId" name="courseId" required />
+                    <button type="submit" th:text="#{students.details.associate.button}">Ajouter le cours</button>
+                </form>
+                <br>
+                <a th:href="@{/students}" th:text="#{common.returnToListOfStudents}">Retour à la liste des étudiants</a>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- <title th:text="#{common.courses}">Login Page</title> -->
+    <title>Login Page</title>
+</head>
+
+<!-- don't forget to translate this page -->
+
+<body>
+    <h1>Veuillez vous identifier</h1>
+    <form method="POST" th:action="@{/login}">
+        <input type="text" placeholder="Login..." name="username">
+        <input type="password" placeholder="Mot de passe..." name="password">
+        <button type="submit">Login</button>
+    </form>
+</body>
+
+</html>

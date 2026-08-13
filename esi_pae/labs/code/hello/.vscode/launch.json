@@ -1,0 +1,11 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "CodeLens (Launch) - HelloApplication",
+            "request": "launch",
+            "mainClass": "webg5.spring.hello.HelloApplication",
+            "projectName": "hello"
+        }
+    ]
+}
