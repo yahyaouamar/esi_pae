@@ -1,0 +1,11 @@
+<style>
+    p {
+        display: inline;
+    }
+</style>
+<h1>Bienvenue sur le site <p sec:authentication="name">Bob</p>.</h1>
+<a th:href="@{/private}">Espace privé</a>
+<br>
+<form method="POST" th:action="@{/logout}" sec:authorize="isAuthenticated()">
+    <button type="submit">Logout</button>
+</form>

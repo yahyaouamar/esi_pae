@@ -1,0 +1,5 @@
+<h1 th:text="#{greetings}">Welcome</h1>
+
+<p th:text="${#locale.language}"></p>
+<a th:href="${@localService.changeTo('en')}">English</a>
+<a th:href="${@localService.changeTo('fr')}">French</a>

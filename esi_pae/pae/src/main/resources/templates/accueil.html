@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{common.home}">Accueil</title>
+</head>
+<body>
+    <main layout:fragment="content">
+        <p th:text="#{common.welcome}"></p>
+    </main>
+</body>
+</html>

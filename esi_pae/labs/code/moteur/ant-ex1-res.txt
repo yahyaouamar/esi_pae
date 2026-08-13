@@ -1,0 +1,8 @@
+> ant hello
+Buildfile: C:\TEMP\build.xml
+
+hello:
+     [echo] Hello, world !
+
+BUILD SUCCESSFUL
+Total time: 0 seconds

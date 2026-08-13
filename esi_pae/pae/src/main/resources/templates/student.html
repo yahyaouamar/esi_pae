@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="#{common.students}">Étudiants</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left {
+            width: fit-content;
+        }
+
+        .right {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <main layout:fragment="content">
+        <div class="container">
+            <div class="left">
+                <h3 th:text="#{students.list.header}">Liste des étudiants</h3>
+                <label for="filterNom" th:text="#{students.list.filter.label}">Recherche par le nom :</label>
+                <input type="text" id="filterNom" oninput="filterStudents()"
+                    th:placeholder="#{students.list.filter.placeholder}" />
+                <div th:replace="fragments/students_fragment"></div>
+            </div>
+            <br>
+            <div class="right">
+                <form th:action="@{/students}" th:object="${newStudent}" method="post">
+                    <h3 th:text="#{students.list.add.header}">Ajouter un étudiant</h3>
+                    <div>
+                        <label for="nom" th:text="#{students.list.add.nom}">Nom</label>
+                        <input type="text" id="nom" th:field="*{nom}"
+                            th:placeholder="#{students.list.filter.placeholder}" th:errorclass="errorField" />
+                        <span th:errors="*{nom}" th:text="#{courses.error.sigle}" class="errorMsg"></span>
+                    </div>
+                    <div>
+                        <label for="genre" th:text="#{students.table.header.genre}">Genre :</label>
+                        <span th:text="#{students.genderH}">Homme</span>
+                        <input type="radio" id="genre" th:field="*{genre}" value="M" th:errorclass="errorField" />
+                        <span th:text="#{students.genderF}">Femme</span>
+                        <input type="radio" id="genre" th:field="*{genre}" value="F" th:errorclass="errorField" />
+                        <span th:errors="*{genre}" th:text="#{courses.error.sigle}" class="errorMsg"></span>
+                    </div>
+                    <div>
+                        <label for="section" th:text="#{students.section}">Section :</label>
+                        <label>
+                            <input type="radio" th:field="*{section}" value="GESTION" th:errorclass="errorField">
+                            <span th:text="#{students.gestion}">Gestion</span>
+                        </label>
+                        <label>
+                            <input type="radio" th:field="*{section}" value="INDUSTRIELLE" th:errorclass="errorField">
+                            <span th:text="#{students.industriel}">Industrielle</span>
+                        </label>
+                        <label>
+                            <input type="radio" th:field="*{section}" value="RÉSEAU" th:errorclass="errorField">
+                            <span th:text="#{students.réseau}">Réseau</span>
+                        </label>
+                        <span th:errors="*{section}" th:text="#{courses.error.sigle}" class="errorMsg"></span>
+                    </div>
+                    <button type="submit" id="add" th:text="#{courses.list.add.button}">Ajouter</button>
+                </form>
+            </div>
+        </div>
+        <script>
+            // JavaScript function to filter students by name
+            function filterStudents() {
+                var input, filter, students, student, i, nameElement, studentName;
+                input = document.getElementById("filterNom");
+                filter = input.value.toUpperCase();
+                students = document.getElementsByClassName("student-item");
+
+                for (i = 0; i < students.length; i++) {
+                    student = students[i];
+                    nameElement = student.querySelector("td:nth-child(2)");
+
+                    if (nameElement) {
+                        studentName = nameElement.textContent || nameElement.innerText;
+                        // check if the studentName includes the filter
+                        if (studentName.toUpperCase().includes(filter)) {
+                            student.style.display = "";
+                        } else {
+                            student.style.display = "none";
+                        }
+                    }
+                }
+            }
+        </script>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+
+<head>
+    <script src="http://code.jquery.com/jquery-latest.min.js"></script>
+    <script src="http://ajax.googleapis.com/ajax/libs/angularjs/1.4.8/angular.min.js"></script>
+</head>
+
+<body ng-app="BMIApp">
+    <h1>Calcul IMC</h1>
+    <p>Entrez votre poids et votre taille.</p>
+    <div ng-controller="BMICtrl">
+        <input type="radio" ng-model="genre" value="man" checked> Homme
+        <input type="radio" ng-model="genre" value="woman"> Femme<br />
+        Votre taille (en cm) : <input value="177" size="10" ng-model="taille" /><br />
+        Votre poids (en kg) : <input value="69" size="10" ng-model="poids" /><br />
+        <button ng-click="computeBMI()">Calculer</button><br /><br />
+        Votre IMC = {{imc}}<br />
+        Votre corpulence = {{corpulence}}
+    </div>
+    <script type="text/javascript">
+        var BMIApp = angular.module('BMIApp', []);
+        BMIApp.controller('BMICtrl', function ($scope, $http) {
+            $scope.poids = 69;
+            $scope.taille = 177;
+            $scope.genre = "man";
+            $scope.computeBMI = function () {
+                url = "http://localhost:8080/api/bmi?"
+                    + "weight=" + $scope.poids
+                    + "&height=" + $scope.taille
+                    + "&gender=" + $scope.genre;
+                $http.get(url).then(function (response) {
+                    data = response.data;
+                    $scope.imc = data.bmi;
+                    $scope.corpulence = data.corpulence;
+                }, function () {
+                    alert("Erreur appel REST");
+                });
+            };
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+  <groupId>adi3g.maven</groupId>      // Le groupe auquel appartient le projet
+  <artifactId>HelloWorld</artifactId> // L identifiant du projet (unique au sein du groupe)
+  <packaging>jar</packaging>          // Le format du produit final
+  <version>1.0-SNAPSHOT</version>     // La version du projet
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>1.7</maven.compiler.source>  // Utilisera Java 7
+    <maven.compiler.target>1.7</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <dependency>                      // Dépend de ... 
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>  // ... JUnit ... 
+      <version>4.11</version>         // ... 4.11 ...
+      <scope>test</scope>             // ... pour les tests.
+    </dependency>
+  </dependencies>
+</project>		

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/css/style.css}" href="../static/css/style.css" />
+    <title>PAE</title>
+</head>
+
+<body>
+    <header>
+        <h1>
+            Programme annuel des étudiants
+            <img th:src="@{/image/logo.jpg}" alt="Logo" style="float: left; margin-left: 10px;">
+        </h1>
+    </header>
+
+    <main layout:fragment="content" id="app">
+        <p>Bienvenue dans le site de gestion du programme annuel des étudiants.</p>
+        <div>
+            <select id="courseSelect" v-model="selectedCourse" @change="loadCourseDetails">
+                <option value="">Choisissez un cours...</option>
+                <option v-for="course in courses" :value="course.id">{{ course.id + ' - ' + course.label }}</option>
+            </select>
+        </div>
+        
+        <div id="courseDetails">
+            <ul v-if="courseDetails">
+                <li>Sigle: {{ courseDetails.id }}</li>
+                <li>Intitulé: {{ courseDetails.label }}</li>
+                <li>Nb de crédits: {{ courseDetails.ects }}</li>
+            </ul>
+            <p v-else></p>
+        </div>
+    </main>
+
+    <footer>
+        <div class="horizontal-line"></div>
+        HE2B-ESI / WEBG5 / YAHYA OUAMAR / 2023-2024
+    </footer>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
+<script>
+    new Vue({
+        el: '#app',
+        data: {
+            selectedCourse: '',  // store the selected course value
+            courses: [],
+            courseDetails: null
+        },
+        created() {
+            // fetch course data from the API
+            axios.get('http://localhost:8080/api/courses')
+                .then(response => {
+                    this.courses = response.data;
+                })
+                .catch(error => {
+                    console.error('Error loading course details: ' + error);
+                });
+        },
+        methods: {
+            loadCourseDetails() {
+                // clear previous details
+                this.courseDetails = null;
+
+                if (this.selectedCourse) {
+                    // fetch course details for the selected course
+                    axios.get('http://localhost:8080/api/courses/' + this.selectedCourse)
+                        .then(response => {
+                            this.courseDetails = response.data;
+                        })
+                        .catch(error => {
+                            console.error('Error loading course details: ' + error);
+                        });
+                }
+            }
+        }
+    });
+</script>
+
+</html>

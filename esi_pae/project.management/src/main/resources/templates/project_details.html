@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{projects.details.header}">Détails du projet</title>
+    <style>
+        .container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left {
+            width: fit-content;
+        }
+
+        .right {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <main layout:fragment="content">
+        <div class="container">
+            <div class="left">
+
+                <h3 th:text="#{projects.details} + ' ' + ${project.name}"></h3>
+
+                <a th:href="@{/}" th:text="#{common.returnToListOfProjects}">Retour</a>
+
+                <!-- on utilise th:if pour afficher le tableau uniquement si la liste n'est pas vide -->
+                <table th:if="${not #lists.isEmpty(stories)}">
+                    <thead>
+                        <tr>
+                            <th th:text="#{stories.table.header.title}">Titre</th>
+                            <th th:text="#{stories.table.header.sprint}">Sprint</th>
+                            <th th:text="#{stories.table.header.points}">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- on utilise th:each pour itérer sur la liste des histoires -->
+                        <tr th:each="story : ${stories}" class="story-item">
+                            <td><a th:href="@{'/stories/' + ${story.id}}"><span th:text="${story.title}"></span></a>
+                            </td>
+                            <td th:text="${story.sprint.id}"></td>
+                            <td th:text="${story.estimate}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br>
+                <form method="post" th:action="@{'/' + ${project.name} + '/add-story'}">
+                    <button type="submit" th:text="#{projects.details.add.story.button}">Ajouter histoire</button>
+                </form>
+                <br>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

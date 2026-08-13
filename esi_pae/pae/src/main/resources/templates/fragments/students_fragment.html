@@ -1,0 +1,20 @@
+<!-- on utilise th:if pour afficher le tableau uniquement si la liste n'est pas vide -->
+<table th:if="${not #lists.isEmpty(students)}">
+    <thead>
+        <tr>
+            <th th:text="#{students.table.header.matricule}">Matricule</th>
+            <th th:text="#{students.table.header.nom}">Nom</th>
+            <th th:text="#{students.table.header.genre}">Genre</th>
+            <th th:text="#{students.table.header.section}">Section</th>
+        </tr>
+    </thead>    
+    <tbody>
+        <!-- on utilise th:each pour itérer sur la liste des étudiants -->
+        <tr th:each="student : ${students}" class="student-item">
+            <td><a th:href="@{'/students/' + ${student.matricule}}"><span th:text="${student.matricule}"></span></a></td>
+            <td><a th:href="@{'/students/' + ${student.matricule}}"><span th:text="${student.nom}"></span></a></td>
+            <td th:text="${student.genre}"></td>
+            <td th:text="${student.section}"></td>
+        </tr>
+    </tbody>
+</table>

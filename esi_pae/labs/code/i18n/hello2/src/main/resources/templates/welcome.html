@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js">
+    </script>
+    <script type="text/javascript">
+    $(document).ready(function() {
+        $("#locales").change(function () {
+            var selectedOption = $('#locales').val();
+            if (selectedOption != ''){
+                window.location.replace('home?locale=' + selectedOption);
+            }
+        });
+    });
+    </script>
+</head>
+<body>
+    <h1 th:text="#{greeting}"></h1>
+    <p th:text="${#locale.language}"></p>
+    <a th:href="@{/(lang=fr)}">Français</a>
+    <a th:href="@{/(lang=en)}">English</a>
+</body>
+</html>

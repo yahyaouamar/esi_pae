@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="#{common.stories}">Histoire</title>
+</head>
+
+<body>
+    <main layout:fragment="content">
+        <div class="container">
+            <div class="left">
+                <form th:action="@{/${project.name}/add-story}" th:object="${newStory}" method="post">
+                    <h3 th:text="#{stories.list.add.header}">Ajouter une histoire</h3>
+
+                    <div>
+                        <label for="title">Title:</label>
+                        <input type="text" id="title" name="title" th:field="*{title}" required>
+                    </div>
+
+                    <div>
+                        <label for="estimate">Estimate:</label>
+                        <input type="number" id="estimate" name="estimate" th:field="*{estimate}" required min="0">
+                    </div>
+
+                    <div>
+                        <label for="sprint">Sprint:</label>
+                        <input type="text" id="sprint" name="sprint" th:field="*{sprint}" required>
+                    </div>
+
+                    <button type="submit" id="add" th:text="#{stories.list.add.button}">Ajouter</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>
